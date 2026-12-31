@@ -1,20 +1,16 @@
 # Health E-HR
 
-Healthnomics employee operations PWA — development MVP, not yet approved for live HR use.
+Healthnomics employee operations PWA. Development release 0.2.0; not production approved.
 
-## Run
-1. Create a Supabase project and apply `supabase/migrations/001_initial.sql` using the SQL editor.
-2. Disable public sign-ups in Authentication. Configure custom SMTP, a six-digit email OTP template using {{ .Token }}, 600-second expiry, resend throttling and session policy.
-3. Create users in Auth as an administrator and insert matching profiles (see setup.sql.example). Do not use real employee information until privacy and security approval.
-4. Copy .env.example to .env.local and populate your project's URL and publishable/anon key (never the service role key).
-5. Run npm install, npm run dev. For deployment npm run build; serve dist on HTTPS with a root URL and SPA fallback.
-6. Place the supplied, unmodified logo at public/logo.png and approved app icons at public/icon-192.png and public/icon-512.png. The current interface falls back to the brand name if the artwork is missing.
+## Setup
+1. Create a test Supabase project; run migrations 001 then 002 in order (then any later migration in numeric order).
+2. Disable public signup. Configure custom SMTP, email OTP template with {{ .Token }}, six-digit tokens, 600-second expiry, appropriate rate limits and session settings. Set the application's Site URL and allowed redirects. Use dummy users first.
+3. Bootstrap the first admin in Supabase Auth and profiles using setup.sql.example. Deploy invite-staff Edge Function with APP_ORIGIN set to the actual HTTPS application origin. Never expose service-role credentials.
+4. Copy .env.example to .env.local, set URL and public anon key. Run npm install and npm run build, then npm run dev. Host dist at the root of an HTTPS origin.
+5. Add approved logo.png and icon-192.png/icon-512.png to public. Confirm brand and schedule with HR. No employee data or credentials belong in this public repository.
 
-## Implemented
-React/TypeScript, Vite, self-hosted Lato via Fontsource, Tailwind CSS, Motion, Recharts dependency; responsive dashboard, OTP auto-submit, personal attendance with server timestamps and break tracking, scoped staff/tasks/teams, task creation and completion, checklist items, correction request and review, CSV exports, light/dark mode, basic PWA manifest and offline fallback.
+## Implemented in code
+Responsive staff home, attendance RPC with server timestamps, breaks, history, correction request decisions, individual task creation, checklists, comments and sign-off, team scope, administrator invitations, team manager selection, moving and deactivating staff, provisional schedule, announcements, in-app notifications, audit trail, scoped report preview and CSV/XLSX/PDF exports, basic PWA offline fallback. RLS and restricted RPCs are included. Deactivation blocks data access but does not revoke Auth tokens.
 
-## Assumptions
-Africa/Lagos; work schedule and office coordinates are not configured. Palette from supplied proposed brand guide: #2C5B31 #009D30 #70A936 #FAA954. Dark forest is used for action text contrast. Public repository: do not commit secrets, employee data, or internal operational files.
-
-## Not production-ready
-No provisioned Supabase instance or SMTP yet. Auth invite onboarding is manual; first admin must be bootstrapped by trusted DB operator. Additional OTP lockouts, session revocation, attachment storage, recurring tasks, notifications, PDF/XLSX exports, realtime shared checklists, offline punch queue, geofencing, full audit review, manager sign-off, schedules, holiday calculations and end-to-end RLS tests are outstanding. No live deployment is included. Run tests on isolated dummy accounts before launch.
+## Remaining and verification
+A provisioned Supabase project, SMTP delivery, production hosting, branded icon artwork, end-to-end tests, deployment security review and backup setup are not available here. The repository includes CI build checks; do not treat unrun checks as passed. Pending: geofence/offline queued punches, audited timestamp corrections, shared/repeating tasks, templates, attachments, task board/calendar, real-time sync, scheduled email/push reminders, full attendance metrics and schedule/holiday enforcement, session revocation and exact OTP lockout policies. Report PDF uses brand colors/text, not embedded logo. No production data until approval.
