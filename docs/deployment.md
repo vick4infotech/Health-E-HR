@@ -1,0 +1,7 @@
+# Deployment and testing
+
+Apply migrations 001, 002, 003 to a clean test Supabase instance. Configure auth and SMTP before inviting employees. For repeating templates enable Supabase Cron and schedule SELECT public.run_due_templates(); from a trusted database scheduler. This processes a limited batch, skips inactive or no-longer-authorized assignments and generates at most one item per due assignment per run. Do not grant this function to browser clients.
+
+Verify with dummy accounts: staff cannot query colleagues or approve requests; managers only manage their designated team; HR can invite and move people. Deactivated profiles must lose access immediately via RLS. Confirm a correction preserves snapshots, rejects stale/overlapping records, and only changes attendance after authorized approval. Test repeating checklists, template access, task review, notifications and report filters. Test SMTP, OTP expiry and rate limits, PDF and XLSX opening, keyboard accessibility and mobile UI. Configure daily backups, restore tests, HR retention, privacy notice, approved logo and app icons.
+
+No live services have been provisioned by this commit. Pending: actual background email/push delivery, exact OTP lockout/session controls, offline punch synchronization and geofence, shared task assignments and attachments, schedule/holiday based attendance analytics, board/calendar, end-to-end live tests and production deployment.
