@@ -1,0 +1,8 @@
+-- Use only in a trusted admin SQL console after creating three dummy auth users.
+-- Substitute their real auth UUIDs, never commit production email addresses.
+insert into public.teams(name) values ('Example team');
+insert into public.profiles(id,name,role,team_id) values
+('<ADMIN_AUTH_UUID>','Demo Admin','admin',null),
+('<MANAGER_AUTH_UUID>','Demo Manager','manager',(select id from public.teams where name='Example team')),
+('<STAFF_AUTH_UUID>','Demo Staff','staff',(select id from public.teams where name='Example team'));
+update public.teams set manager_id='<MANAGER_AUTH_UUID>' where name='Example team';
