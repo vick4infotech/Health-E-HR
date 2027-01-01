@@ -1,0 +1,18 @@
+project_id = "health-e-hr"
+
+[auth]
+site_url = "http://localhost:5173"
+enable_signup = false
+
+[auth.email]
+enable_signup = false
+otp_length = 6
+otp_expiry = 600
+max_frequency = "60s"
+
+[auth.email.template.magic_link]
+subject = "Your Healthnomics E-HR sign-in code"
+content_path = "./supabase/templates/otp.html"
+
+[functions.invite-staff]
+verify_jwt = true
