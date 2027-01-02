@@ -20,4 +20,17 @@ assert.equal((await db.query('select * from public.attendance')).rows.length,1)
 await db.exec("set request.jwt.claim.sub='"+ids[0]+"'")
 assert.equal((await db.query('select * from public.profiles')).rows.length,3)
 console.log('Profile, attendance, team and checklist checks passed')
+await db.exec(`
+  reset role;
+  insert into auth.users values ('00000000-0000-4000-8000-000000000004');
+  set role service_role;
+  insert into public.profiles(id,name,role,team_id,active)
+  values ('00000000-0000-4000-8000-000000000004','Test invite','staff',(select id from public.teams limit 1),true);
+  insert into public.audit_log(actor,action,target)
+  values ('00000000-0000-4000-8000-000000000001','person.invited','00000000-0000-4000-8000-000000000004');
+  reset role;
+  set role anon;
+`)
+await assert.rejects(db.exec('select * from public.profiles'), /permission denied/)
+console.log('Invitation writes and anonymous profile restriction passed')
 }finally{await db.close()}
